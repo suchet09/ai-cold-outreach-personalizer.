@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutreachFlow AI - High-Conversion Cold Outreach Generator</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="Generate high-converting, deeply personalized cold outreach emails using AI. Perfect for freelancers looking to land client work sustainably.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
+          <polyline points="16 17 22 17 22 11"></polyline>
+        </svg>
+        <span>OutreachFlow<span class="gradient-text">.ai</span></span>
+      </div>
+      <div class="tagline">Freelancer Outreach Optimizer</div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard">
+    <!-- Left Column: Inputs Form -->
+    <section class="card form-panel">
+      <div class="panel-header">
+        <h2>Configure Your Pitch</h2>
+        <p>Fill out the details below to generate a hyper-personalized, value-first pitch.</p>
+      </div>
+
+      <form id="outreachForm">
+        <!-- Section 1: Freelancer Profile -->
+        <div class="form-section">
+          <h3><span class="step-num">1</span> Your Freelancer Profile</h3>
+          
+          <div class="form-group row">
+            <div class="col">
+              <label for="freelancerName">Your Name *</label>
+              <input type="text" id="freelancerName" placeholder="e.g., Alex" required value="Alex">
+            </div>
+            <div class="col">
+              <label for="freelancerRole">Your Role/Skillset *</label>
+              <input type="text" id="freelancerRole" placeholder="e.g., Freelance Web Developer" required value="Freelance Web Designer & Developer">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="freelancerSkills">Key Strengths & Tech Stack</label>
+            <input type="text" id="freelancerSkills" placeholder="e.g., Figma, Next.js, SEO optimization, Page Speed" value="Figma, WordPress, Page Speed Optimization, Responsive Design">
+          </div>
+
+          <div class="form-group">
+            <label for="freelancerPortfolio">Portfolio / Case Study Link</label>
+            <input type="url" id="freelancerPortfolio" placeholder="e.g., https://alexdesign.co" value="https://alexdesign.co">
+          </div>
+        </div>
+
+        <!-- Section 2: Prospect Details -->
+        <div class="form-section">
+          <h3><span class="step-num">2</span> Prospect & Company Details</h3>
+          
+          <div class="form-group row">
+            <div class="col">
+              <label for="prospectCompany">Company Name *</label>
+              <input type="text" id="prospectCompany" placeholder="e.g., Rise Cafe" required value="Roast & Toast Coffee">
+            </div>
+            <div class="col">
+              <label for="prospectNiche">Niche/Industry</label>
+              <input type="text" id="prospectNiche" placeholder="e.g., Specialty Coffee Shop" value="Local Cafe Chain">
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col">
+              <label for="prospectName">Contact Person Name</label>
+              <input type="text" id="prospectName" placeholder="e.g., Sarah Smith (Optional)" value="Sarah">
+            </div>
+            <div class="col">
+              <label for="prospectRole">Contact Person Role</label>
+              <input type="text" id="prospectRole" placeholder="e.g., Marketing Director (Optional)" value="Owner">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-hint">
+              <label for="prospectObservation">Specific Observation / Hook (Crucial) *</label>
+              <span class="hint">What is wrong, outdated, or missing in their business?</span>
+            </div>
+            <textarea id="prospectObservation" rows="3" placeholder="e.g., I noticed their landing page takes 8 seconds to load on mobile and the checkout page has an unaligned buy button, leading to cart abandonment." required>I noticed your website's menu page takes over 7 seconds to load on mobile, and the online ordering button is cut off on screens smaller than an iPhone 12, which makes it hard for customers to order coffee online.</textarea>
+          </div>
+        </div>
+
+        <!-- Section 3: Pitch Preferences -->
+        <div class="form-section">
+          <h3><span class="step-num">3</span> Pitch Preferences</h3>
+          
+          <div class="form-group row">
+            <div class="col">
+              <label for="emailTone">Email Tone</label>
+              <select id="emailTone">
+                <option value="friendly">Friendly & Helpful (Recommended)</option>
+                <option value="professional">Professional & Direct</option>
+                <option value="bold">Bold & Creative</option>
+                <option value="casual">Casual & Conversational</option>
+              </select>
+            </div>
+            <div class="col">
+              <label for="emailLength">Email Length</label>
+              <select id="emailLength">
+                <option value="short/punchy">Short & Punchy (&lt; 150 words)</option>
+                <option value="medium">Medium Balance (~200 words)</option>
+                <option value="detailed">Detailed/Informative</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="hookStyle">Hook Style</label>
+            <select id="hookStyle">
+              <option value="site audit">Mini Site Audit / Core Bug Spotting</option>
+              <option value="compliment">Compliment + Constructive Improvement</option>
+              <option value="direct question">Direct, No-Nonsense Question</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="generateBtn" class="primary-btn">
+          <span>Generate Outreach Email</span>
+          <svg class="icon-sparkles" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.32 11.32l.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"></path>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Column: Outputs Display -->
+    <section class="card output-panel">
+      <div id="outputEmpty" class="output-empty-state">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+        </div>
+        <h3>Ready to Customize</h3>
+        <p>Complete the form and click "Generate Outreach Email" to compose a highly-targeted proposal in seconds.</p>
+        <div class="tips-box">
+          <h4>💡 Sustainable Cold Outreach Strategy</h4>
+          <ul>
+            <li>Never pitch before identifying a real issue they have.</li>
+            <li>Make the email about <strong>them</strong>, not you.</li>
+            <li>Always end with a 1-click CTA (e.g. "Okay if I send a quick mock-up?").</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="outputLoading" class="output-loading-state hidden">
+        <div class="spinner"></div>
+        <h3>AI is Customizing Your Pitch</h3>
+        <p>Analyzing company details and drafting your outreach email...</p>
+      </div>
+
+      <div id="outputResult" class="output-result-state hidden">
+        <div class="panel-header-row">
+          <h3>Generated Outreach</h3>
+          <div class="actions">
+            <button id="copyAllBtn" class="secondary-btn btn-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Template
+            </button>
+          </div>
+        </div>
+
+        <div class="email-container">
+          <div class="email-header-field">
+            <span class="field-label">Subject:</span>
+            <div id="emailSubject" class="field-content select-all">Subject Line Placeholder</div>
+            <button id="copySubjectBtn" class="icon-btn" title="Copy Subject">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="email-body-field">
+            <span class="field-label">Body:</span>
+            <pre id="emailBody" class="field-content">Email Body Placeholder</pre>
+          </div>
+        </div>
+
+        <div class="outreach-actions">
+          <a href="#" id="mailtoLink" class="primary-btn text-center">
+            <span>Send from Email Client</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="sustainable-tips-card">
+          <h4>📌 Outreach Best Practices Checklist</h4>
+          <ul>
+            <li><strong>Replace Placeholders</strong>: Make sure to replace any <code>[bracketed text]</code> before hitting send.</li>
+            <li><strong>Audit Screenshot</strong>: Attach a screenshot highlighting the bug you mentioned (adds instant proof).</li>
+            <li><strong>Follow up</strong>: If they don't reply in 4 days, send a friendly bump: <em>"Hey [Name], just checking if you saw my email about the site's mobile responsiveness issue. I can fix it this week."</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="outputError" class="output-error-state hidden">
+        <div class="error-icon">⚠️</div>
+        <h3>Generation Failed</h3>
+        <p id="errorMessage">An unexpected error occurred. Please try again.</p>
+        <button id="retryBtn" class="secondary-btn">Retry Generation</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p>Created by Antigravity &copy; 2026. Free tool to launch your freelance service sustainably.</p>
+    </div>
+  </footer>
+
+  <!-- JS Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

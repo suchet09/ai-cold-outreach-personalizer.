@@ -1,0 +1,17 @@
+{
+  "name": "ai-cold-outreach-personalizer",
+  "version": "1.0.0",
+  "description": "AI-powered cold outreach personalization tool for freelancers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
